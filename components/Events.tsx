@@ -1,8 +1,10 @@
 import Image from 'next/image';
+import Marquee from './Marquee';
 import type { CommunityEvent } from '@/lib/content';
 
 // Link-urile din descriere devin clickabile; restul textului ramane neschimbat.
-function linkify(text: string) {
+// `clone` = copie decorativa din banda rulanta: link-urile ies din ordinea de Tab.
+function linkify(text: string, clone: boolean) {
   return text.split(/(https?:\/\/[^\s]+)/g).map((part, i) =>
     /^https?:\/\//.test(part) ? (
       <a
@@ -10,6 +12,7 @@ function linkify(text: string) {
         href={part}
         target="_blank"
         rel="noopener noreferrer"
+        tabIndex={clone ? -1 : undefined}
         className="font-medium break-all text-brand-500 underline decoration-brand-500/30 underline-offset-2 transition hover:decoration-brand-500"
       >
         {part}
@@ -32,38 +35,42 @@ export default function Events({ events }: { events: CommunityEvent[] }) {
             Evenimente realizate de comunitatea noastră
           </h2>
         </div>
-
-        <ul className="mt-10 grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {events.map((event) => (
-            <li
-              key={event.name}
-              className="glass group flex h-full flex-col overflow-hidden rounded-2xl transition duration-300 hover:-translate-y-1 hover:border-brand-500/30 hover:bg-surface-hover"
-            >
-              {/* object-cover: poza umple rama 16:9, orice format ar avea. */}
-              {event.photo && (
-                <Image
-                  src={event.photo}
-                  alt={event.name}
-                  width={640}
-                  height={360}
-                  className="aspect-video w-full border-b border-line object-cover"
-                />
-              )}
-
-              <div className="p-6">
-                <h3 className="font-display text-[17px] font-semibold tracking-tight">
-                  {event.name}
-                </h3>
-                {event.description && (
-                  <p className="mt-3 text-[14.5px] leading-relaxed whitespace-pre-line text-ink-muted">
-                    {linkify(event.description)}
-                  </p>
-                )}
-              </div>
-            </li>
-          ))}
-        </ul>
       </div>
+
+      <Marquee
+        items={events}
+        label="Evenimente"
+        secondsPerItem={12}
+        minItems={6}
+        renderItem={(event, clone, key) => (
+          <li
+            key={key}
+            className="glass group flex w-[19rem] flex-col overflow-hidden rounded-2xl transition duration-300 hover:-translate-y-1 hover:border-brand-500/30 hover:bg-surface-hover sm:w-[22rem]"
+          >
+            {/* object-cover: poza umple rama 16:9, orice format ar avea. */}
+            {event.photo && (
+              <Image
+                src={event.photo}
+                alt={event.name}
+                width={640}
+                height={360}
+                className="aspect-video w-full border-b border-line object-cover"
+              />
+            )}
+
+            <div className="p-6">
+              <h3 className="font-display text-[17px] font-semibold tracking-tight">
+                {event.name}
+              </h3>
+              {event.description && (
+                <p className="mt-3 text-[14.5px] leading-relaxed whitespace-pre-line text-ink-muted">
+                  {linkify(event.description, clone)}
+                </p>
+              )}
+            </div>
+          </li>
+        )}
+      />
     </section>
   );
 }

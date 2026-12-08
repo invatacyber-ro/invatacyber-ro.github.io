@@ -113,6 +113,45 @@
   }
 }
 
+/* Banda rulanta (components/Marquee.tsx): curge de la stanga la dreapta. */
+@keyframes marquee-right {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.marquee {
+  overflow: hidden;
+  padding-block: 0.5rem; /* loc pentru ridicarea cardurilor la hover */
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-right var(--marquee-duration, 60s) linear infinite;
+}
+
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+/* padding-right = gap, ca cele doua copii sa aiba exact aceeasi latime. */
+.marquee-group {
+  display: flex;
+  flex-shrink: 0;
+  gap: 1rem;
+  padding-right: 1rem;
+}
+
+.marquee-group > li {
+  flex-shrink: 0;
+}
+
 .animate-rise {
   animation: rise 0.75s var(--ease-out-soft) both;
 }
@@ -127,5 +166,16 @@
   }
   html {
     scroll-behavior: auto;
+  }
+  /* Fara miscare: banda devine o lista cu scroll orizontal, fara copie. */
+  .marquee {
+    overflow-x: auto;
+    mask-image: none;
+  }
+  .marquee-track {
+    animation: none;
+  }
+  .marquee-group[aria-hidden='true'] {
+    display: none;
   }
 }
