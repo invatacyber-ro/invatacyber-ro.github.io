@@ -23,9 +23,21 @@
 
   photo: event-fils.jpg
 
-- name: Susținere IronForge CTF
+- name: Susținere IronForge CTF - 28 noiembrie 2026
   description: >-
     Comunitatea InvataCyber a susținut IronForge CTF, un eveniment de tip Capture The Flag cu un voucher HackTheBox de $25
     și diseminarea evenimentului.
 
     Link IronForge CTF: https://www.instagram.com/ironforgectf/
+
+- name: InvataCyber CTF WatchParty - 6 decembrie 2026
+  description: >-
+    InvataCyber a organizat un CTF WatchParty pentru TryHackMe Advent of Cyber 2026, 
+    unde Alex Plesa a prezentat interactiv participantilor cum se rezolvă provocările, 
+    iar Cristian Branet a rezolvat un CTF boot2root.
+  photo: PROBA-linkedin.png
+
+- name: Prezentare SOC - 20 decembrie 2026
+  description: >-
+    Andrei Zbercea si Cristian T. vor organiza in cadrul comunitatii InvataCyber o prezentare despre SOC (Security Operations Center).
+  photo: Discord_Eveniment_InvataCyber.png
