@@ -77,7 +77,7 @@ export default function Hero({ site }: { site: SiteConfig }) {
           </p>
 
           <div
-            className="animate-rise mt-10 flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row"
+            className="animate-rise mt-10 flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:justify-center"
             style={{ animationDelay: '260ms' }}
           >
             <a
@@ -102,8 +102,19 @@ export default function Hero({ site }: { site: SiteConfig }) {
               className="glass inline-flex w-full items-center justify-center gap-2.5 rounded-xl px-7 py-3.5 text-base font-semibold text-ink transition hover:border-brand-500/35 hover:bg-surface-hover active:scale-[0.98] sm:w-auto"
             >
               <SocialIcon platform="linkedin" className="h-5 w-5" />
-              Urmărește-ne
+              Urmărește-ne pe LinkedIn
             </a>
+            {site.links.instagram && (
+              <a
+                href={site.links.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="glass inline-flex w-full items-center justify-center gap-2.5 rounded-xl px-7 py-3.5 text-base font-semibold text-ink transition hover:border-brand-500/35 hover:bg-surface-hover active:scale-[0.98] sm:w-auto"
+              >
+                <SocialIcon platform="instagram" className="h-5 w-5" />
+                Urmărește-ne pe Instagram
+              </a>
+            )}
           </div>
         </div>
       </div>
