@@ -20,6 +20,15 @@
   links:
     linkedin: https://www.linkedin.com/in/george-paius/
 
+- name: Alexandru-Ionut Raducu
+  role: Penetration Tester
+  photo: raducu.jpg
+  tags:
+    - Offensive Security
+    - Community
+  links:
+    linkedin: https://www.linkedin.com/in/alexandru-ionu%C8%9B-r%C4%83ducu-8a1250198/
+
 - name: Robert-Ionut Mircea
   role: Cybersecurity Enthusiast
   photo: fox.png
